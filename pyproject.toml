@@ -60,10 +60,10 @@ keywords = [
 [project.optional-dependencies]
 dev = [
   "coverage",
-  "mypy",
   "pandas-stubs",
   "pytest",
-  "ruff"
+  "ruff",
+  "ty"
 ]
 
 docs = [
