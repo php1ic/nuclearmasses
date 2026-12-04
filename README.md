@@ -1,6 +1,8 @@
 # Nuclear Masses
 
-![nuclearnasses](https://github.com/php1ic/nuclearmasses/blob/main/assets/logo.svg)
+<p align="center">
+  <img src="https://github.com/php1ic/nuclearmasses/blob/main/assets/logo.svg" alt="nuclearmasses logo" width="300">
+</p>
 
 [![PyPI](https://img.shields.io/pypi/v/nuclearmasses)](https://pypi.org/project/nuclearmasses/)
 [![Python Version](https://img.shields.io/pypi/pyversions/nuclearmasses)](https://pypi.org/project/nuclearmasses/)
