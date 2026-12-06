@@ -174,7 +174,7 @@ class NUBASEParser:
             "HalfLifeError": [""],
             "DecayModesRaw": [""],
             "Spin": [""],
-            "IsomerEnergy": ["", "non-exi", "non-exist"],
+            "IsomerEnergy": ["", "non-exi", "non-exis", "non-exist"],
             "IsomerEnergyError": [""],
         }
 

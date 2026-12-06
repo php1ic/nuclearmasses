@@ -40,7 +40,7 @@ class AME:
 
     def __init__(self, data_path: Traversable):
         self.data_path: Traversable = data_path
-        self.years: list[int] = [1983, 1993, 1995, 2003, 2012, 2016, 2020]
+        self.years: list[int] = [1983, 1993, 1995, 2003, 2012, 2016, 2020, 2026]
         self.ame_files: list[tuple[str, str, str]] = [
             ("mass.mas83", "rct1.mas83", "rct2.mas83"),
             ("mass_exp.mas93", "rct1_exp.mas93", "rct2_exp.mas93"),
@@ -49,6 +49,7 @@ class AME:
             ("mass.mas12", "rct1.mas12", "rct2.mas12"),
             ("mass16.txt", "rct1-16.txt", "rct2-16.txt"),
             ("mass.mas20", "rct1.mas20", "rct2.mas20"),
+            ("mass.mas26", "rct1.mas26", "rct2.mas26"),
         ]
         self.files: dict[int, tuple[str, str, str]] = dict(zip(self.years, self.ame_files, strict=True))
         self.ame_df: pd.DataFrame = self.parse_all_years()
