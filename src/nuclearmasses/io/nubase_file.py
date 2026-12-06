@@ -111,8 +111,7 @@ class NUBASEFile:
         A storage class containing details of parameters and their locations in the line.
     """
 
-    NUBASE_YEAR_OVERRIDES: typing.ClassVar[dict[int | str, dict[str, int]]] = {
-        "default": {},  # Use this to appease mypy by not returning None for a non-existent value
+    NUBASE_YEAR_OVERRIDES: typing.ClassVar[dict[int, dict[str, int]]] = {
         # Original columns and their positions are based of the 1995 file
         1995: {},
         # No changes in 2000
@@ -184,6 +183,4 @@ class NUBASEFile:
     }
 
     def __init__(self, year: int) -> None:
-        self.layout = NUBASELayout(
-            **NUBASEFile.NUBASE_YEAR_OVERRIDES.get(year, NUBASEFile.NUBASE_YEAR_OVERRIDES["default"])
-        )
+        self.layout = NUBASELayout(**NUBASEFile.NUBASE_YEAR_OVERRIDES.get(year, {}))
