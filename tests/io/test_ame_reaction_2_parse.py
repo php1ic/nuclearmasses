@@ -263,3 +263,40 @@ def test_2020_rct2():
     expected = expected.astype(parser._data_types())
 
     pdt.assert_frame_equal(df, expected, check_like=True)
+
+
+def test_2026_rct2():
+    line = io.StringIO(
+        " 204 Tl  81    6656.04    0.29   6365.40    1.29 -12485.10   10.92  13708.75    0.68   8179.40    0.69   7700.11    3.20"
+    )
+    parser = AMEReactionTwoParser(line, 2026)
+    parser.layout.HEADER = 0
+    parser.layout.FOOTER = 0
+    df = parser.read_file()
+
+    expected = pd.DataFrame(
+        {
+            "TableYear": [2026],
+            "Symbol": ["Tl"],
+            "A": [204],
+            "Z": [81],
+            "N": [123],
+            "OneNeutronSeparationEnergy": [6656.04],
+            "OneNeutronSeparationEnergyError": [0.29],
+            "OneProtonSeparationEnergy": [6365.40],
+            "OneProtonSeparationEnergyError": [1.29],
+            "QFourBeta": [-12485.10],
+            "QFourBetaError": [10.92],
+            "QDeuteronAlpha": [13708.75],
+            "QDeuteronAlphaError": [0.68],
+            "QProtonAlpha": [8179.40],
+            "QProtonAlphaError": [0.69],
+            "QNeutronAlpha": [7700.11],
+            "QNeutronAlphaError": [3.20],
+            "DataSource": [0],
+        }
+    )
+
+    expected = expected.astype(parser._data_types())
+
+    pdt.assert_frame_equal(df, expected, check_like=True)

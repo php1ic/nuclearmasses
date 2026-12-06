@@ -237,3 +237,36 @@ def test_2020_mass():
     expected = expected.astype(parser._data_types())
 
     pdt.assert_frame_equal(df, expected, check_like=True)
+
+
+def test_2026_mass():
+    line = io.StringIO(
+        "  15   41   26   67 Fe    x  -46014.784      9.781     8454.509    0.146 B-   9307.000   11.712  66 950601.100     10.500"
+    )
+    parser = AMEMassParser(line, 2026)
+    parser.layout.HEADER = 0
+    parser.layout.FOOTER = 0
+    df = parser.read_file()
+
+    expected = pd.DataFrame(
+        {
+            "TableYear": [2026],
+            "Symbol": ["Fe"],
+            "A": [67],
+            "Z": [26],
+            "N": [41],
+            "AMEMassExcess": [-46014.784],
+            "AMEMassExcessError": [9.781],
+            "AMERelativeError": [9.781 / 46014.784],
+            "BindingEnergyPerA": [8454.509],
+            "BindingEnergyPerAError": [0.146],
+            "BetaDecayEnergy": [9307.000],
+            "BetaDecayEnergyError": [11.712],
+            "AtomicMass": [66.950601100],
+            "AtomicMassError": [10.500 / 1.0e6],
+            "DataSource": [0],
+        }
+    )
+    expected = expected.astype(parser._data_types())
+
+    pdt.assert_frame_equal(df, expected, check_like=True)

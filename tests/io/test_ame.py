@@ -53,3 +53,10 @@ def test_get_ame_datafiles(ame):
     assert mass == data_path / "mass.mas20"
     assert reaction01 == data_path / "rct1.mas20"
     assert reaction02 == data_path / "rct2.mas20"
+
+    year = 2026
+    data_path = ame.data_path / str(year)
+    mass, reaction01, reaction02 = ame.get_datafiles(year)
+    assert mass == data_path / "mass.mas26"
+    assert reaction01 == data_path / "rct1.mas26"
+    assert reaction02 == data_path / "rct2.mas26"
