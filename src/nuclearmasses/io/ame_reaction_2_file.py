@@ -105,14 +105,13 @@ class AMEReactionTwoFile:
 
     Attributes
     ----------
-    YEAR_OVERRIDES : dict[int | str, dict[str, int]]
+    YEAR_OVERRIDES : dict[int, dict[str, int]]
         Year specific updates and changes required to ``AMEReactionTwoLayout``.
     layout : AMEReactionTwoLayout
         A storage class containing details of parameters and their locations in the line.
     """
 
-    YEAR_OVERRIDES: typing.ClassVar[dict[int | str, dict[str, int]]] = {
-        "default": {},
+    YEAR_OVERRIDES: typing.ClassVar[dict[int, dict[str, int]]] = {
         1983: {
             "HEADER": 30,
             "START_OneNeutronSeparationEnergyError": 24,
@@ -173,9 +172,9 @@ class AMEReactionTwoFile:
             "START_QNeutronAlphaError": 134,
             "END_QNeutronAlphaError": 144,
         },
+        # The 2026 data reverted to what we are labelling as the default
+        2026: {},
     }
 
     def __init__(self, year: int) -> None:
-        self.layout = AMEReactionTwoLayout(
-            **AMEReactionTwoFile.YEAR_OVERRIDES.get(year, AMEReactionTwoFile.YEAR_OVERRIDES["default"])
-        )
+        self.layout = AMEReactionTwoLayout(**AMEReactionTwoFile.YEAR_OVERRIDES.get(year, {}))

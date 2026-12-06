@@ -96,14 +96,13 @@ class AMEMassFile:
 
     Attributes
     ----------
-    AME_MASS_YEAR_OVERRIDES : dict[int | str, dict[str, int]]
+    AME_MASS_YEAR_OVERRIDES : dict[int, dict[str, int]]
         Year specific updates and changes required to ``AMEMassLayout``.
     layout : AMEMassLayout
         A storage class containing details of parameters and their locations in the line.
     """
 
-    AME_MASS_YEAR_OVERRIDES: typing.ClassVar[dict[int | str, dict[str, int]]] = {
-        "default": {},
+    AME_MASS_YEAR_OVERRIDES: typing.ClassVar[dict[int, dict[str, int]]] = {
         1983: {
             "HEADER": 35,
             "END_AMEMassExcess": 39,
@@ -183,9 +182,9 @@ class AMEMassFile:
             "START_AtomicMassError": 124,
             "END_AtomicMassError": 135,
         },
+        # The 2026 data reverted to what we are labelling as the default
+        2026: {},
     }
 
     def __init__(self, year: int) -> None:
-        self.layout = AMEMassLayout(
-            **AMEMassFile.AME_MASS_YEAR_OVERRIDES.get(year, AMEMassFile.AME_MASS_YEAR_OVERRIDES["default"])
-        )
+        self.layout = AMEMassLayout(**AMEMassFile.AME_MASS_YEAR_OVERRIDES.get(year, {}))
