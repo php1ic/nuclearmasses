@@ -105,7 +105,7 @@ class NUBASEFile:
 
     Attributes
     ----------
-    NUBASE_YEAR_OVERRIDES : dict[int | str, dict[str, int]]
+    NUBASE_YEAR_OVERRIDES : dict[int, dict[str, int]]
         Year specific updates and changes required to ``NUBASELayout``.
     layout : NUBASELayout
         A storage class containing details of parameters and their locations in the line.
@@ -156,6 +156,7 @@ class NUBASEFile:
             "END_DiscoveryYear": 118,
             "START_DecayModesRaw": 119,
         },
+        # This is the same as 2026, simply copying seems to be the simplest way to have the same values
         2026: {
             "HEADER": 46,
             "START_NUBASEMassExcess": 18,
