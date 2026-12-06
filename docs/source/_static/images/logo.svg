@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<rect x="0" y="0" width="600" height="600" fill="#eef2ff" stroke="#808080" stroke-width="2" />
+<g id="logo">
+<rect x="38.0" y="421.0" width="40" height="40" fill="#10365A" />
+<rect x="82.0" y="377.0" width="40" height="40" fill="#10365A" />
+<rect x="126.0" y="333.0" width="40" height="40" fill="#10365A" />
+<rect x="170.0" y="333.0" width="40" height="40" fill="#10365A" />
+<rect x="170.0" y="289.0" width="40" height="40" fill="#10365A" />
+<rect x="214.0" y="289.0" width="40" height="40" fill="#10365A" />
+<rect x="214.0" y="245.0" width="40" height="40" fill="#10365A" />
+<rect x="258.0" y="245.0" width="40" height="40" fill="#D4A017" />
+<rect x="302.0" y="245.0" width="40" height="40" fill="#10365A" />
+<rect x="258.0" y="201.0" width="40" height="40" fill="#10365A" />
+<rect x="302.0" y="201.0" width="40" height="40" fill="#D4A017" />
+<rect x="346.0" y="201.0" width="40" height="40" fill="#D4A017" />
+<rect x="390.0" y="201.0" width="40" height="40" fill="#10365A" />
+<rect x="346.0" y="157.0" width="40" height="40" fill="#10365A" />
+<rect x="390.0" y="157.0" width="40" height="40" fill="#D4A017" />
+<rect x="434.0" y="157.0" width="40" height="40" fill="#10365A" />
+<rect x="478.0" y="157.0" width="40" height="40" fill="#10365A" />
+<rect x="390.0" y="113.0" width="40" height="40" fill="#10365A" />
+<rect x="434.0" y="113.0" width="40" height="40" fill="#10365A" />
+<rect x="478.0" y="113.0" width="40" height="40" fill="#10365A" />
+<rect x="522.0" y="113.0" width="40" height="40" fill="#10365A" />
+<rect x="478.0" y="69.0" width="40" height="40" fill="#10365A" />
+<rect x="522.0" y="69.0" width="40" height="40" fill="#10365A" />
+</g>
+<text x="300.0" y="531.0" font-family="Montserrat, Arial, sans-serif" font-size="60" font-weight="600" fill="#10365A" text-anchor="middle">nuclearmasses</text>
+</svg>
