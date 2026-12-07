@@ -30,17 +30,18 @@ As a brief example, the combination of AME and NUBASE values from all years is a
 >>> df = MassTable().data
 ```
 You can then interrogate, or extract, whatever information you want.
-For example, how has the mass excess and its accuracy changed overtime for 190Re according to the AME
+For example, how has the ground-state mass excess and its accuracy changed overtime for 190Re according to the AME
 ```python
->>> df[(df['A'] == 190) & (df['Symbol'] == 'Re')][['TableYear', 'AMEMassExcess', 'AMEMassExcessError']]
+>>> df[(df['A'] == 190) & (df['Symbol'] == 'Re') & (df['State'] == 0)][['TableYear', 'AMEMassExcess', 'AMEMassExcessError']]
        TableYear  AMEMassExcess  AMEMassExcessError
-16054       1983     -35536.605             200.029
-16055       1993     -35557.789             145.549
-16056       1995     -35568.032             212.151
-16057       2003     -35566.326             149.248
-16058       2012     -35634.992              70.542
-16059       2016     -35635.830              70.852
-16060       2020     -35583.015               4.870
+26821       1983     -35536.605             200.029
+26822       1993     -35557.789             145.549
+26823       1995     -35568.032             212.151
+26825       2003     -35566.326             149.248
+26827       2012     -35634.992              70.542
+26829       2016      -35635.83              70.852
+26831       2020     -35583.015                4.87
+26833       2026     -35583.095               4.869
 ```
 
 ## Mass tables
@@ -59,9 +60,10 @@ If you are reading this and have a copy, know of someone with a copy, or have an
 - [AME2012](https://doi.org/10.1088/1674-1137/36/12/002) + [NUBASE2012](https://doi.org/10.1088/1674-1137/36/12/001)
 - [AME2016](https://doi.org/10.1088/1674-1137/41/3/030002) + [NUBASE2016](https://doi.org/10.1088/1674-1137/41/3/030001)
 - [AME2020](https://doi.org/10.1088/1674-1137/abddaf) + [NUBASE2020](https://doi.org/10.1088/1674-1137/abddae)
+- [AME2026](https://doi.org/10.1088/1674-1137/aebcec) + [NUBASE2026](https://doi.org/10.1088/1674-1137/aebced)
 
 All data from the single NUBASE data file, the AME mass file and two reaction files are parsed and saved into the table.
-Details from the different sources are merged on `A`, `Z` and published year for each isotope, but otherwise, no comparison or validation is done on common values.
+Details from the different sources are merged on `A`, `Z`, `State` and published year (`TableYear`) for each isotope, but otherwise, no comparison or validation is done on common values.
 
 
 ## Installation and Setup

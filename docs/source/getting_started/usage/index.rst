@@ -37,13 +37,14 @@ For example, how has the mass excess of 14C changed over time according to NUBAS
 .. code-block::
 
         TableYear  NUBASEMassExcess  NUBASEMassExcessError
-   387       1983              <NA>                   <NA>
-   388       1993              <NA>                   <NA>
-   389       1995          3019.892                  0.004
-   390       2003          3019.893                  0.004
-   391       2012          3019.893                  0.004
-   392       2016          3019.893                  0.004
-   393       2020          3019.893                  0.004
+   562       1983              <NA>                   <NA>
+   563       1993              <NA>                   <NA>
+   564       1995          3019.892                  0.004
+   565       2003          3019.893                  0.004
+   566       2012          3019.893                  0.004
+   568       2016          3019.893                  0.004
+   570       2020          3019.893                  0.004
+   572       2026          3019.893                  0.004
 
 As discussed in other sections, there was no published NUBASE table before 1997 so no data is provided for those years.
 

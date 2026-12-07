@@ -49,7 +49,7 @@ class NUBASELayout:
     START_NUBASEMassExcess: int = 18
     END_NUBASEMassExcess: int = 29
     START_NUBASEMassExcessError: int = 29
-    END_NUBASEMassExcessError: int = 37
+    END_NUBASEMassExcessError: int = 38
     START_IsomerEnergy: int = 38
     END_IsomerEnergy: int = 46
     START_IsomerEnergyError: int = 48
@@ -105,14 +105,13 @@ class NUBASEFile:
 
     Attributes
     ----------
-    NUBASE_YEAR_OVERRIDES : dict[int | str, dict[str, int]]
+    NUBASE_YEAR_OVERRIDES : dict[int, dict[str, int]]
         Year specific updates and changes required to ``NUBASELayout``.
     layout : NUBASELayout
         A storage class containing details of parameters and their locations in the line.
     """
 
-    NUBASE_YEAR_OVERRIDES: typing.ClassVar[dict[int | str, dict[str, int]]] = {
-        "default": {},  # Use this to appease mypy by not returning None for a non-existent value
+    NUBASE_YEAR_OVERRIDES: typing.ClassVar[dict[int, dict[str, int]]] = {
         # Original columns and their positions are based of the 1995 file
         1995: {},
         # No changes in 2000
@@ -135,8 +134,35 @@ class NUBASEFile:
         #    New column representing the year isotopes details were last updated in ENSDF
         2020: {
             "HEADER": 25,
+            "START_NUBASEMassExcess": 18,
+            "END_NUBASEMassExcess": 31,
             "START_NUBASEMassExcessError": 31,
-            "END_NUBASEMassExcessError": 41,
+            "END_NUBASEMassExcessError": 42,
+            "START_IsomerEnergy": 42,
+            "END_IsomerEnergy": 53,
+            "START_IsomerEnergyError": 54,
+            "END_IsomerEnergyError": 64,
+            "START_HalfLifeValue": 69,
+            "END_HalfLifeValue": 77,
+            "START_HalfLifeUnit": 78,
+            "END_HalfLifeUnit": 80,
+            "START_HalfLifeError": 81,
+            "END_HalfLifeError": 87,
+            "START_Spin": 88,
+            "END_Spin": 101,
+            "START_ENSDF": 102,
+            "END_ENSDF": 103,
+            "START_DiscoveryYear": 114,
+            "END_DiscoveryYear": 118,
+            "START_DecayModesRaw": 119,
+        },
+        # This is the same as 2026, simply copying seems to be the simplest way to have the same values
+        2026: {
+            "HEADER": 46,
+            "START_NUBASEMassExcess": 18,
+            "END_NUBASEMassExcess": 31,
+            "START_NUBASEMassExcessError": 31,
+            "END_NUBASEMassExcessError": 42,
             "START_IsomerEnergy": 42,
             "END_IsomerEnergy": 53,
             "START_IsomerEnergyError": 54,
@@ -158,6 +184,4 @@ class NUBASEFile:
     }
 
     def __init__(self, year: int) -> None:
-        self.layout = NUBASELayout(
-            **NUBASEFile.NUBASE_YEAR_OVERRIDES.get(year, NUBASEFile.NUBASE_YEAR_OVERRIDES["default"])
-        )
+        self.layout = NUBASELayout(**NUBASEFile.NUBASE_YEAR_OVERRIDES.get(year, {}))

@@ -258,3 +258,39 @@ def test_2020_rct1():
     expected = expected.astype(parser._data_types())
 
     pdt.assert_frame_equal(df, expected, check_like=True)
+
+
+def test_2026_rct1():
+    line = io.StringIO(
+        " 186 Ir  77   15680.72   19.92   9530.43   17.07   3848.91  103.31  -7457.49   26.70  -2642.26   16.55 -10555.52   30.67"
+    )
+    parser = AMEReactionOneParser(line, 2026)
+    parser.layout.HEADER = 0
+    parser.layout.FOOTER = 0
+    df = parser.read_file()
+
+    expected = pd.DataFrame(
+        {
+            "TableYear": [2026],
+            "Symbol": ["Ir"],
+            "A": [186],
+            "Z": [77],
+            "N": [109],
+            "TwoNeutronSeparationEnergy": [15680.72],
+            "TwoNeutronSeparationEnergyError": [19.92],
+            "TwoProtonSeparationEnergy": [9530.43],
+            "TwoProtonSeparationEnergyError": [17.07],
+            "QAlpha": [3848.91],
+            "QAlphaError": [103.31],
+            "QTwoBeta": [-7457.49],
+            "QTwoBetaError": [26.70],
+            "QEpsilon": [-2642.26],
+            "QEpsilonError": [16.55],
+            "QBetaNeutron": [-10555.52],
+            "QBetaNeutronError": [30.67],
+            "DataSource": [0],
+        }
+    )
+    expected = expected.astype(parser._data_types())
+
+    pdt.assert_frame_equal(df, expected, check_like=True)

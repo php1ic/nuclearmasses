@@ -38,13 +38,14 @@ class NUBASE:
 
     def __init__(self, data_path: Traversable):
         self.data_path: Traversable = data_path
-        self.years: list[int] = [1995, 2003, 2012, 2016, 2020]
+        self.years: list[int] = [1995, 2003, 2012, 2016, 2020, 2026]
         self.nubase_files: list[str] = [
             "nubtab97.asc",
             "nubtab03.asc",
             "nubtab12.asc",
             "nubase2016.txt",
             "nubase_1.mas20",
+            "nubase.mas26",
         ]
         self.files: dict[int, str] = dict(zip(self.years, self.nubase_files, strict=True))
         self.nubase_df: pd.DataFrame = self.parse_all_files()

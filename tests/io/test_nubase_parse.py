@@ -201,6 +201,46 @@ def test_2020_nubase():
     pdt.assert_frame_equal(df, expected, check_like=True)
 
 
+def test_2026_nubase():
+    line = io.StringIO(
+        "168 0670   168Ho  -60013.0        2.4                                   2.99   m 0.07   3+            10               B-=100"
+    )
+    parser = NUBASEParser(line, 2026)
+    parser.layout.HEADER = 0
+    df = parser.read_file()
+
+    expected = pd.DataFrame(
+        {
+            "TableYear": [2026],
+            "Experimental": [True],
+            "Symbol": ["Ho"],
+            "A": [168],
+            "Z": [67],
+            "N": [101],
+            "State": [0],
+            "IsomerEnergy": [pd.NA],
+            "IsomerEnergyError": [pd.NA],
+            "NUBASEMassExcess": [-60013.0],
+            "NUBASEMassExcessError": [2.4],
+            "NUBASERelativeError": [2.4 / 60013.0],
+            "HalfLifeValue": [2.99],
+            "HalfLifeUnit": ["m"],
+            "HalfLifeError": [0.07],
+            "HalfLifeSeconds": [179.4],
+            "HalfLifeSecondsError": [4.2],
+            "Spin": ["3+"],
+            "DiscoveryYear": [pd.NA],
+            "DecayModesRaw": ["B-=100"],
+            "DecayModes": [[DecayMeasurement(decay_type="B-", operator="=", percentage=Decimal(100), raw="B-=100")]],
+            "DataSource": [0],
+        }
+    )
+
+    expected = expected.astype(parser._data_types())
+
+    pdt.assert_frame_equal(df, expected, check_like=True)
+
+
 def test_bad_decay_string():
     line = io.StringIO(
         "168 0670   168Ho  -60060         30                                     2.99   m 0.07   3+            10          1960 B-=100"

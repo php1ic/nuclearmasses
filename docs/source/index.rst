@@ -1,6 +1,11 @@
 nuclearmasses
 =============
 
+.. image:: /_static/images/logo.svg
+   :alt: Project logo
+   :align: center
+   :width: 400px
+
 The package ``nuclearmasses`` provides convenient Python access to nuclear data published by the Atomic Mass Evaluation (`AME <https://www-nds.iaea.org/amdc/>`_) and `NUBASE <http://amdc.in2p3.fr/web/nubase_en.html>`_.
 These datasets are published in different, specialised, formats, so ``nuclearmasses`` does the hard work of parsing and combining the data into a `pandas DateFrame <https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html>`_, making it simple to query and compare nuclear properties across different evaluations.
 

@@ -23,9 +23,10 @@ If you are reading this and have a copy, know of someone with a copy, or have an
 - `AME2012 <https://doi.org/10.1088/1674-1137/36/12/002>`_ + `NUBASE2012 <https://doi.org/10.1088/1674-1137/36/12/001>`_
 - `AME2016 <https://doi.org/10.1088/1674-1137/41/3/030002>`_ + `NUBASE2016 <https://doi.org/10.1088/1674-1137/41/3/030001>`_
 - `AME2020 <https://doi.org/10.1088/1674-1137/abddaf>`_ + `NUBASE2020 <https://doi.org/10.1088/1674-1137/abddae>`_
+- `AME2026 <https://doi.org/10.1088/1674-1137/aebcec>`_ + `NUBASE2026 <https://doi.org/10.1088/1674-1137/aebced>`_
 
 All data from the single NUBASE data file, the AME mass file and two reaction files are parsed and saved into the table.
-Details from the different sources are merged on ``A``, ``Z`` and published year for each isotope, but otherwise, no comparison or validation is done on common values.
+Details from the different sources are merged on ``A``, ``Z``, ``State`` and published year (``TableYear``) for each isotope, but otherwise, no comparison or validation is done on common values.
 
 
 .. _AME: https://www-nds.iaea.org/amdc/
