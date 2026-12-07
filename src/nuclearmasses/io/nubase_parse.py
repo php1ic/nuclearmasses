@@ -215,6 +215,8 @@ class NUBASEParser:
             2012: self._patch_2012,
             2016: self._patch_2016,
             2020: self._patch_2020,
+            # There is a function ready to go if anything is found
+            # 2026: self._patch_2026,
         }
 
         if self.year in patch_registry:
@@ -379,6 +381,24 @@ class NUBASEParser:
         raw_df.loc[Cm239p, "DecayModesRaw"] = "IT ?;B+ ?"
 
         return raw_df
+
+    # @staticmethod
+    # def _patch_2026(raw_df: pd.DataFrame) -> pd.DataFrame:
+    #     """
+    #     Modify the data from 2026 to correct for typos and make consistent
+    #
+    #     None, but will create a function that can be used if one is found
+    #
+    #     Parameters
+    #     ----------
+    #     raw_df : pd.DataFrame
+    #         The raw dataframe, immediately after the file parse.
+    #
+    #     Returns
+    #     -------
+    #     pd.DataFrame
+    #         The updated dataframe with corrections made.
+    #     """
 
     @staticmethod
     def parse_single_decay_string(text: str) -> DecayMeasurement | None:
