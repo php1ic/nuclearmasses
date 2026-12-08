@@ -6,7 +6,9 @@ are cleaned from the resultant dataframe.
 
 from dataclasses import dataclass
 from decimal import Decimal
+from functools import cache
 import re
+import typing
 
 import pandas as pd
 
@@ -406,6 +408,7 @@ class NUBASEParser:
     #     """
 
     @staticmethod
+    @cache
     def parse_single_decay_string(text: str) -> DecayMeasurement | None:
         """
         Parse a single decay mode into a DecayMeasurement storage class
@@ -493,7 +496,27 @@ class NUBASEParser:
             raw=text,
         )
 
-    def parse_decay_modes(self, raw_df: pd.DataFrame) -> pd.DataFrame:
+    @staticmethod
+    @cache
+    def _parse_decay_cell(raw_cell: str) -> list[DecayMeasurement | None]:
+        """
+        Parse the raw string with all decay modes
+
+        Parameters
+        ----------
+        raw_cell : str
+            The raw decay mode string
+
+        Returns
+        -------
+        list[DecayMeasurement | None]
+            The raw decay string split on semi-colons and with various character sets replaced with symbols
+        """
+        cleaned = raw_cell.replace(" GE ", ">=").replace(" LE ", "<=").replace(" ?", "?")
+        return [NUBASEParser.parse_single_decay_string(item.strip()) for item in cleaned.split(";")]
+
+    @staticmethod
+    def parse_decay_modes(raw_df: pd.DataFrame) -> pd.DataFrame:
         """
         Parse the raw string with all decay modes
 
@@ -507,26 +530,15 @@ class NUBASEParser:
         pandas.DataFrame
             The updated dataframe with new columns containing decay data.
         """
-        # Replacements for when letters and characters have been used instead of symbols
-        symbol_replacements = {
-            r" GE ": ">=",
-            r" LE ": "<=",
-            r" \?": "?",
-        }
-
-        cleaned_series = raw_df["DecayModesRaw"].str.replace(symbol_replacements, regex=True)
-
-        parsed_results: list = [
-            pd.NA if pd.isna(val) else [self.parse_single_decay_string(item.strip()) for item in val.split(";")]
-            for val in cleaned_series.to_numpy()
+        parsed_results: list[typing.Any] = [
+            NUBASEParser._parse_decay_cell(val) if type(val) is str else pd.NA
+            for val in raw_df["DecayModesRaw"].to_numpy()
         ]
-
         raw_df["DecayModes"] = parsed_results
-
         return raw_df
 
     @staticmethod
-    def parse_half_life(raw_df) -> pd.DataFrame:
+    def parse_half_life(raw_df: pd.DataFrame) -> pd.DataFrame:
         """
         Create additional half-life columns with values in seconds
 
@@ -582,7 +594,7 @@ class NUBASEParser:
         return raw_df
 
     @staticmethod
-    def parse_state(raw_df) -> pd.DataFrame:
+    def parse_state(raw_df: pd.DataFrame) -> pd.DataFrame:
         """
         Interpret the state of the isotope
 
