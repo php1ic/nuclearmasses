@@ -61,8 +61,8 @@ def strip_char_from_string_columns(raw_df: pd.DataFrame, char: str) -> pd.DataFr
         The original dataframe with all instance of ``char`` removed from string type columns.
     """
     cols = raw_df.select_dtypes(include=["object", "string"]).columns
-    if not cols.empty:
-        raw_df[cols] = raw_df[cols].map(lambda s: s.replace(char, "") if isinstance(s, str) else s)
+    for col in cols:
+        raw_df[col] = [s.replace(char, "") if type(s) is str else s for s in raw_df[col].to_numpy()]
     return raw_df
 
 
