@@ -61,6 +61,11 @@ DECAY_PATTERN = re.compile(
     rf"\?*$"
 )
 
+# Translation table for characters we will look for ad remove in half-life related values
+# We purposely don't use regex patterns
+STRIP_HL_VAL = str.maketrans("", "", "<>?~")
+STRIP_HL_ERR = str.maketrans("", "", "<>?~abcdefghijklmnopqrstuvwxyz")
+
 
 class NUBASEParser:
     """
@@ -541,20 +546,29 @@ class NUBASEParser:
         pandas.DataFrame
             The updated dataframe with new columns containing half-life values in seconds.
         """
+        # Get the underlying numpy array as it's faster to work with compared to the pandas series
+        raw_hl_vals = raw_df["HalfLifeValue"].to_numpy()
+        # Create a mask for the stable isotopes
+        stable = [val == "stbl" for val in raw_hl_vals]
+
+        # Create a list of half-life values, stripping out known characters we are ignoring and using 99.99 for stable
+        cleaned_vals = [
+            "99.99" if val == "stbl" else (val.translate(STRIP_HL_VAL) if type(val) is str else val)
+            for val in raw_hl_vals
+        ]
+        # Create a list of error values, stripping out know characters we are ignoring
+        cleaned_errs = [
+            val.translate(STRIP_HL_ERR) if type(val) is str else val for val in raw_df["HalfLifeError"].to_numpy()
+        ]
+
+        # Overwrite existing columns with the new sanitised lists
         raw_df["HalfLifeValue"] = pd.to_numeric(
-            raw_df["HalfLifeValue"].replace(r"[<>?~]", "", regex=True), errors="coerce", dtype_backend="numpy_nullable"
+            pd.Series(cleaned_vals, index=raw_df.index), errors="coerce", dtype_backend="numpy_nullable"
         )
-
-        # We'll be lazy here and remove any characters in this column. Future us will parse this properly
         raw_df["HalfLifeError"] = pd.to_numeric(
-            raw_df["HalfLifeError"].replace(r"[<>?~a-z]", "", regex=True),
-            errors="coerce",
-            dtype_backend="numpy_nullable",
+            pd.Series(cleaned_errs, index=raw_df.index), errors="coerce", dtype_backend="numpy_nullable"
         )
 
-        # Convert stable isotopes into ones with enormous lifetimes with zero error
-        stable = raw_df["HalfLifeValue"] == "stbl"
-        raw_df.loc[stable, "HalfLifeValue"] = 99.99
         raw_df.loc[stable, "HalfLifeUnit"] = "Zyr"
         raw_df.loc[stable, "HalfLifeError"] = 0.0
 
