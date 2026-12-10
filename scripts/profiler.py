@@ -1,11 +1,14 @@
 import argparse
 import cProfile
+import itertools
 import pstats
+import statistics
 import sys
 import timeit
 import tracemalloc
 
 import pyinstrument
+from tqdm import tqdm
 
 from nuclearmasses.mass_table import MassTable
 
@@ -42,8 +45,29 @@ def profile_memory():
 
 
 def run_timer(runs: int = 10):
-    t = timeit.repeat("MassTable()", globals=globals(), number=1, repeat=runs)
-    print(f"{runs} runs: min={min(t):.6f}s, max={max(t):.6f}s, avg={sum(t) / runs:.6f}s")
+    print(f"Timing the initial parse with timeit, running {runs} times")
+
+    is_utf8 = (sys.stdout.encoding or "").lower() == "utf-8"
+    glyphs = ["◤", "◥", "◢", "◣"] if is_utf8 else ["|", "/", "-", "\\"]
+    done_char = "✓" if is_utf8 else "+"
+    spinner = itertools.cycle(glyphs)
+
+    timer = timeit.Timer("MassTable()", globals=globals())
+    width = len(str(runs))
+
+    fmt = f"{{desc}} {{n_fmt:>{width}}}/{{total_fmt}} {{rate_fmt}}  [{{elapsed}}<{{remaining}}]"
+
+    t = []
+    with tqdm(range(runs), bar_format=fmt) as pbar:
+        for _ in range(runs):
+            pbar.set_description_str(next(spinner))
+            t.append(timer.timeit(number=1))
+            pbar.update(1)
+        pbar.set_description_str(done_char)
+
+    median = statistics.median(t)
+    stdev = statistics.stdev(t) if runs > 1 else 0.0
+    print(f"{runs} runs: min={min(t):.6f}s, median={median:.6f}s, max={max(t):.6f}s, stdev={stdev:.6f}s")
 
 
 def main():
