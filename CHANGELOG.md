@@ -1,13 +1,15 @@
 # Changelog
 
-## [?.?.?] - 2026-??-??
+## [?.?.?] - 2026-12-??
 - [#38](https://github.com/php1ic/nuclearmasses/pull/38)
   * Decide on a logo and create a script that can generate it [#14](https://github.com/php1ic/nuclearmasses/issues/14).
   * Add a profiling script to both time and profile the initial parsing of the files
 - The type checker `ty` was released as v1.0 so update any documentation to use that instead of mypy.
 - [#39](https://github.com/php1ic/nuclearmasses/pull/39)
   * Add the 2026 data and confirm it is correctly parsed [#37](https://github.com/php1ic/nuclearmasses/issues/37).
-
+- [#40](https://github.com/php1ic/nuclearmasses/pull/40)
+  * BUG FIX: Correctly assign half-life values to stable isotopes in the NUBASE data sets
+  * Cache the parsing of decay modes to get a nice speedup
 
 ## [0.8.0] - 2026-11-22
 - [#36](https://github.com/php1ic/nuclearmasses/pull/36)
