@@ -1,6 +1,6 @@
 # Changelog
 
-## [?.?.?] - 2026-12-??
+## [0.9.0] - 2026-12-12
 - [#38](https://github.com/php1ic/nuclearmasses/pull/38)
   * Decide on a logo and create a script that can generate it [#14](https://github.com/php1ic/nuclearmasses/issues/14).
   * Add a profiling script to both time and profile the initial parsing of the files
