@@ -3,6 +3,7 @@ import cProfile
 import itertools
 import pstats
 import statistics
+import subprocess
 import sys
 import timeit
 import tracemalloc
@@ -11,6 +12,21 @@ import pyinstrument
 from tqdm import tqdm
 
 from nuclearmasses.mass_table import MassTable
+
+
+def get_git_hash(full: bool = False) -> str | None:
+    cmd = ["git", "rev-parse", "HEAD"]
+    if not full:
+        cmd.insert(2, "--short")
+
+    try:
+        return subprocess.check_output(
+            cmd,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None
 
 
 def profile_pyinstrument(outfile: str = "pyinst.html"):
@@ -41,7 +57,7 @@ def profile_memory():
     MassTable()
     _, peak = tracemalloc.get_traced_memory()
     tracemalloc.stop()
-    print(f"Peak memory usage: {peak / (1024**2):.2f} MB")
+    print(f"{get_git_hash()} | Peak memory usage: {peak / (1024**2):.2f} MB")
 
 
 def run_timer(runs: int = 10):
@@ -67,7 +83,8 @@ def run_timer(runs: int = 10):
 
     median = statistics.median(t)
     stdev = statistics.stdev(t) if runs > 1 else 0.0
-    print(f"{runs} runs: min={min(t):.6f}s, median={median:.6f}s, max={max(t):.6f}s, stdev={stdev:.6f}s")
+    hash = get_git_hash()
+    print(f"{hash} | {runs} runs: min={min(t):.6f}s, median={median:.6f}s, max={max(t):.6f}s, stdev={stdev:.6f}s")
 
 
 def main():
@@ -84,7 +101,7 @@ def main():
 
     actions.add_argument("-c", "--cprofile", action="store_true", help="Profile the initial parse with cProfile")
 
-    actions.add_argument("-m", "--memory", action="store_true", help="Profile the initial parse for memory usage")
+    actions.add_argument("-m", "--memory", action="store_true", help="Profile the initial parse with tracemalloc")
 
     actions.add_argument("-t", "--timer", action="store_true", help="Time the initial parse")
 
