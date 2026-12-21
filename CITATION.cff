@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+title: nuclearmasses
+message: >-
+  If you use this software, please cite it using the metadata from this file.
+type: software
+authors:
+  - given-names: Ian
+    family-names: Cullen
+    orcid: https://orcid.org/0009-0009-6980-2718
+  - given-names: Soham
+    family-names: Pal
+license: MIT
+commit: 6ab7e61a7746420aaf4547b6bfa54ba5ed8915ee
+version: 0.9.0
+date-released: '2026-12-12'
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.953582888
+    description: Zenodo archive for nuclearmasses
+repository-code: 'https://github.com/php1ic/nuclearmasses'
+url: 'https://nuclearmasses.readthedocs.io'
+abstract: >-
+  A Python library for parsing, accessing, and analysing evaluated nuclear mass and decay data from AME and NUBASE.
+keywords:
+  - nuclear
+  - physics
+  - decay
+  - half-life
+  - isotope
+  - nuclide
+  - radiation
+  - AME
+  - NUBASE
+  - nuclear-data
+  - nuclear-masses
+  - atomic-masses
+  - mass-excess
+  - isotope-data
+  - nuclear-physics
+  - scientific-python
+  - nuclear-structure
+  - radioactive-decay
+  - evaluated-nuclear-data
+  - pandas
