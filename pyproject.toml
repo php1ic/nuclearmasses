@@ -32,26 +32,26 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Physics",
 ]
 keywords = [
- "nuclear",
- "physics",
- "decay",
- "half-life",
- "isotope",
- "nuclide",
- "radiation",
- "AME",
- "NUBASE",
- "nuclear-data",
- "nuclear-masses",
- "atomic-masses",
- "mass-excess",
- "isotope-data",
- "nuclear-physics",
- "scientific-python",
- "nuclear-structure",
- "radioactive-decay",
- "evaluated-nuclear-data",
- "pandas",
+  "nuclear",
+  "physics",
+  "decay",
+  "half-life",
+  "isotope",
+  "nuclide",
+  "radiation",
+  "AME",
+  "NUBASE",
+  "nuclear-data",
+  "nuclear-masses",
+  "atomic-masses",
+  "mass-excess",
+  "isotope-data",
+  "nuclear-physics",
+  "scientific-python",
+  "nuclear-structure",
+  "radioactive-decay",
+  "evaluated-nuclear-data",
+  "pandas",
 ]
 
 dependencies = [
@@ -102,7 +102,7 @@ include = ["nuclearmasses"]
 
 [tool.setuptools.package-data]
 nuclearmasses = [
- "data/**/*"
+  "data/**/*"
 ]
 
 [tool.pytest.ini_options]
@@ -116,7 +116,7 @@ testpaths = [
 
 [tool.coverage.report]
 omit = [
- "tests/*"
+  "tests/*"
 ]
 
 [tool.coverage.run]
@@ -151,4 +151,6 @@ extend-select = [
 "tests/*" = ["E501"]
 
 [tool.ty.src]
-include = ["src/nuclearmasses"]
+include = [
+  "src/nuclearmasses"
+]
