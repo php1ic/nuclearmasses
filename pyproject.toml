@@ -31,9 +31,6 @@ classifiers = [
   "Topic :: Scientific/Engineering",
   "Topic :: Scientific/Engineering :: Physics",
 ]
-dependencies = [
-  "pandas>=3.0",
-]
 keywords = [
  "nuclear",
  "physics",
@@ -57,7 +54,11 @@ keywords = [
  "pandas",
 ]
 
-[project.optional-dependencies]
+dependencies = [
+  "pandas>=3.0",
+]
+
+[dependency-groups]
 dev = [
   "coverage",
   "pandas-stubs",
@@ -67,10 +68,21 @@ dev = [
 ]
 
 docs = [
-    "sphinx",
-    "furo",
-    "cairoSVG",
-    "Pillow"
+  "sphinx",
+  "furo",
+  "cairoSVG",
+  "Pillow"
+]
+
+profile = [
+  "pyinstrument",
+  "tqdm"
+]
+
+all = [
+  {include-group = "dev"},
+  {include-group = "docs"},
+  {include-group = "profile"},
 ]
 
 [project.urls]
