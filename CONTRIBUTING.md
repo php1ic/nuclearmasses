@@ -35,7 +35,7 @@ We use a combination of [ruff](https://docs.astral.sh/ruff/), [ty](https://docs/
 The command below returns no errors or issues so should be run after any code changes.
 We might add a dedicated linting and static analysis CI pipeline in the future, but for the moment, it's a manual process.
 ```bash
-ruff format && ruff check && ty check -v && pyproject-fmt .
+ruff format && pyproject-fmt . && ruff check && ty check -v
 ```
 
 ## Documentation
