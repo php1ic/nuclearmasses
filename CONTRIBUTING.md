@@ -31,11 +31,11 @@ Please add tests as appropriate when making changes to the code.
 
 ## Static analysis and linting
 
-We use a combination of [ruff](https://docs.astral.sh/ruff/) and [ty](https://docs/astral.sh/ty) to keep things tidy and hopefully catch errors and bugs before they happen.
+We use a combination of [ruff](https://docs.astral.sh/ruff/), [ty](https://docs/astral.sh/ty) and [pyproject-fmt](https://pyproject-fmt.readthedocs.io/en/latest/index.html) to keep things tidy and hopefully catch errors and bugs before they happen.
 The command below returns no errors or issues so should be run after any code changes.
 We might add a dedicated linting and static analysis CI pipeline in the future, but for the moment, it's a manual process.
 ```bash
-ruff format && ruff check && ty check -v
+ruff format && ruff check && ty check -v && pyproject-fmt .
 ```
 
 ## Documentation
