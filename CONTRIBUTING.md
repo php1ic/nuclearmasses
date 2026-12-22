@@ -11,12 +11,13 @@ If you're unsure whether an idea fits the project, feel free to open an issue an
 
 ## Development setup
 
-Clone the repository and install the package in an editable environment with the development dependencies:
+Clone the repository and install the package in an editable environment then get the development dependencies:
 ```bash
 git clone https://github.com/php1ic/nuclearmasses
 cd nuclearmasses
 # Create a suitable environment if required and activate it
-pip install -e '.[dev]'
+pip install -e .
+pip install --group dev
 ```
 
 ## Running the tests
@@ -30,21 +31,22 @@ Please add tests as appropriate when making changes to the code.
 
 ## Static analysis and linting
 
-We use a combination of [ruff](https://docs.astral.sh/ruff/) and [ty](https://docs/astral.sh/ty) to keep things tidy and hopefully catch errors and bugs before they happen.
+We use a combination of [ruff](https://docs.astral.sh/ruff/), [ty](https://docs/astral.sh/ty) and [pyproject-fmt](https://pyproject-fmt.readthedocs.io/en/latest/index.html) to keep things tidy and hopefully catch errors and bugs before they happen.
 The command below returns no errors or issues so should be run after any code changes.
 We might add a dedicated linting and static analysis CI pipeline in the future, but for the moment, it's a manual process.
 ```bash
-ruff format && ruff check && ty check -v
+ruff format && pyproject-fmt . && ruff check && ty check -v
 ```
 
 ## Documentation
 
-Clone the repository and install the package in an editable environment with the documentation dependencies:
+Clone the repository and install the package in an editable environment then get the documentation dependencies:
 ```bash
 git clone https://github.com/php1ic/nuclearmasses
 cd nuclearmasses
 # Create a suitable environment if required and activate it
-pip install -e '.[docs]'
+pip install -e .
+pip install --group docs
 ```
 
 The documentation can be built with:
@@ -61,6 +63,15 @@ For this reason, it has not been added to the `pyproject.toml` file to be automa
 
 
 ## Profiling
+
+Clone the repository and install the package in an editable environment then get the profiling dependencies:
+```bash
+git clone https://github.com/php1ic/nuclearmasses
+cd nuclearmasses
+# Create a suitable environment if required and activate it
+pip install -e .
+pip install --group profile
+```
 
 There is a script within the project `scripts/profiler.py` that can be used to profile the initial parse and creation of the DataFrame.
 This script is mainly used for information, interest and to look for ways to optimise.
@@ -92,7 +103,7 @@ Profiling memory usage with tracemalloc
 ```
 
 The `-t` option uses [timeit](https://docs.python.org/3/library/timeit.html) to time the initial parse and prints the result to screen.
-There is an optionial `-r` flag that can be used to specify the number of runs, default is 10.
+There is an optional `-r` flag that can be used to specify the number of runs, default is 10.
 ```bash
 $ python ./scripts/profiler.py -t
 Timing the initial parse with timeit, running 10 times
