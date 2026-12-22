@@ -1,88 +1,59 @@
 [build-system]
-requires = ["setuptools", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
+requires = [ "setuptools", "setuptools-scm" ]
 
 [project]
 name = "nuclearmasses"
-authors = [
-  {name = "Ian Cullen"},
-  {name = "Soham Pal"},
-]
-description = "A python package to parse and store the various files published by AME and NUBASE"
 version = "0.9.0"
+description = "A python package to parse and store the various files published by AME and NUBASE"
 readme = "README.md"
-requires-python = ">=3.11"
+keywords = [
+  "AME",
+  "atomic-masses",
+  "decay",
+  "evaluated-nuclear-data",
+  "half-life",
+  "isotope",
+  "isotope-data",
+  "mass-excess",
+  "NUBASE",
+  "nuclear",
+  "nuclear-data",
+  "nuclear-masses",
+  "nuclear-physics",
+  "nuclear-structure",
+  "nuclide",
+  "pandas",
+  "physics",
+  "radiation",
+  "radioactive-decay",
+  "scientific-python",
+]
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = [ "LICENSE" ]
+authors = [
+  { name = "Ian Cullen" },
+  { name = "Soham Pal" },
+]
+requires-python = ">=3.11"
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Education",
   "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
   "Programming Language :: Python",
-  "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
-  "Operating System :: OS Independent",
   "Topic :: Education",
   "Topic :: Scientific/Engineering",
   "Topic :: Scientific/Engineering :: Physics",
 ]
-keywords = [
-  "nuclear",
-  "physics",
-  "decay",
-  "half-life",
-  "isotope",
-  "nuclide",
-  "radiation",
-  "AME",
-  "NUBASE",
-  "nuclear-data",
-  "nuclear-masses",
-  "atomic-masses",
-  "mass-excess",
-  "isotope-data",
-  "nuclear-physics",
-  "scientific-python",
-  "nuclear-structure",
-  "radioactive-decay",
-  "evaluated-nuclear-data",
-  "pandas",
-]
-
 dependencies = [
-  "pandas>=3.0",
-]
-
-[dependency-groups]
-dev = [
-  "coverage",
-  "pandas-stubs",
-  "pytest",
-  "ruff",
-  "ty"
-]
-
-docs = [
-  "sphinx",
-  "furo",
-  "cairoSVG",
-  "Pillow"
-]
-
-profile = [
-  "pyinstrument",
-  "tqdm"
-]
-
-all = [
-  {include-group = "dev"},
-  {include-group = "docs"},
-  {include-group = "profile"},
+  "pandas>=3",
 ]
 
 [project.urls]
@@ -94,44 +65,60 @@ Issues = "https://github.com/php1ic/nuclearmasses/issues"
 Changelog = "https://github.com/php1ic/nuclearmasses/blob/main/CHANGELOG.md"
 Documentation = "https://nuclearmasses.readthedocs.io"
 
+# pyproject-fmt has a defined set of groups it orders first, after which is it alphabetical
+# I would prefer `all` to be first or last, but not enough to drop the ability to format this file
+# https://pyproject-fmt.readthedocs.io/en/latest/formatting.html?utm_source=chatgpt.com#dependency-groups
+[dependency-groups]
+dev = [
+  "coverage",
+  "pandas-stubs",
+  "pyproject-fmt",
+  "pytest",
+  "ruff",
+  "ty",
+]
+docs = [
+  "cairosvg",
+  "furo",
+  "pillow",
+  "sphinx",
+]
+all = [
+  { include-group = "dev" },
+  { include-group = "docs" },
+  { include-group = "profile" },
+]
+profile = [
+  "pyinstrument",
+  "tqdm",
+]
+
 [tool.setuptools]
-package-dir = {"" = "src"}
+package-dir = { "" = "src" }
 
 [tool.setuptools.packages.find]
-include = ["nuclearmasses"]
+include = [
+  "nuclearmasses",
+]
 
 [tool.setuptools.package-data]
 nuclearmasses = [
-  "data/**/*"
-]
-
-[tool.pytest.ini_options]
-# -v              : I like a verbose output to see what is happening
-# --strict-config : Don't silently skip issues with the config file
-# --tb=short      : Show a single trace back, not the entire chain on error
-addopts = "-v --strict-config --tb=short"
-testpaths = [
-  "tests"
-]
-
-[tool.coverage.report]
-omit = [
-  "tests/*"
-]
-
-[tool.coverage.run]
-source = [
-  "nuclearmasses"
+  "data/**/*",
 ]
 
 [tool.ruff]
 line-length = 120
 
 [tool.ruff.format]
-# Nothing different from defaults
 
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [ "E501" ]
+
+# Nothing different from defaults
 [tool.ruff.lint.isort]
-known-first-party = ["nuclearmasses"]
+known-first-party = [
+  "nuclearmasses",
+]
 from-first = false
 order-by-type = true
 force-sort-within-sections = true
@@ -142,15 +129,45 @@ extend-select = [
   "C4", # flake8-comprehensions
   "E",  # pycodestyle errors
   "F",  # pyflakes
-  "W",  # pycodestyle warnings
   "I",  # isort
   "UP", # pyupgrade
+  "W",  # pycodestyle warnings
 ]
 
-[tool.ruff.lint.per-file-ignores]
-"tests/*" = ["E501"]
+[tool.pyproject-fmt]
+column_width = 120
+indent = 2
+# Keep full version numbers in dependency specifiers
+keep_full_version = false
+generate_python_version_classifiers = true
+max_supported_python = "3.15"
+table_format = "long"
+sub_table_spacing = "\n"
+separate_root_table = "\n"
+collapse_tables = [
+  "project.authors",
+]
 
 [tool.ty.src]
 include = [
-  "src/nuclearmasses"
+  "src/nuclearmasses",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+  "tests",
+]
+# -v              : I like a verbose output to see what is happening
+# --strict-config : Don't silently skip issues with the config file
+# --tb=short      : Show a single trace back, not the entire chain on error
+addopts = "-v --strict-config --tb=short"
+
+[tool.coverage.run]
+source = [
+  "nuclearmasses",
+]
+
+[tool.coverage.report]
+omit = [
+  "tests/*",
 ]
