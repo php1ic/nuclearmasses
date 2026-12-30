@@ -24,7 +24,7 @@ pip install --group dev
 
 The module use [pytest](https://docs.pytest.org/en/stable/) which is run from the root of the repository with
 ```bash
-pytest -v
+pytest
 ```
 Please add tests as appropriate when making changes to the code.
 
