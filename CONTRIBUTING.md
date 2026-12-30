@@ -24,7 +24,7 @@ pip install --group dev
 
 The module use [pytest](https://docs.pytest.org/en/stable/) which is run from the root of the repository with
 ```bash
-pytest -v
+pytest
 ```
 Please add tests as appropriate when making changes to the code.
 
@@ -32,11 +32,12 @@ Please add tests as appropriate when making changes to the code.
 ## Static analysis and linting
 
 We use a combination of [ruff](https://docs.astral.sh/ruff/), [ty](https://docs/astral.sh/ty) and [pyproject-fmt](https://pyproject-fmt.readthedocs.io/en/latest/index.html) to keep things tidy and hopefully catch errors and bugs before they happen.
-The command below returns no errors or issues so should be run after any code changes.
-We might add a dedicated linting and static analysis CI pipeline in the future, but for the moment, it's a manual process.
+The command below can be used to format all the files and check for issues before committing.
+Running on the HEAD of main should make no changes to any files and return no errors or warnings.
 ```bash
 ruff format && pyproject-fmt . && ruff check && ty check -v
 ```
+A checking, read-only, version is run as a CI pipeline on every push and PR so contributions will stall if the above is not adhered to.
 
 ## Documentation
 
