@@ -36,7 +36,7 @@ jobs:
         run: ruff format --check
 
       - name: Check TOML formatting
-        run: pyproject-fmt --check
+        run: pyproject-fmt --check .
 
       - name: Run Ruff linting
         run: ruff check
