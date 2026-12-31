@@ -74,6 +74,7 @@ dev = [
   "pandas-stubs",
   "pyproject-fmt",
   "pytest",
+  "pytest-cov",
   "pytest-randomly",
   "pytest-xdist",
   "ruff",
