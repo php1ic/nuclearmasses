@@ -74,6 +74,8 @@ dev = [
   "pandas-stubs",
   "pyproject-fmt",
   "pytest",
+  "pytest-randomly",
+  "pytest-xdist",
   "ruff",
   "ty",
 ]
@@ -157,10 +159,21 @@ include = [
 testpaths = [
   "tests",
 ]
-# -v              : I like a verbose output to see what is happening
-# --strict-config : Don't silently skip issues with the config file
-# --tb=short      : Show a single trace back, not the entire chain on error
-addopts = "-v --strict-config --tb=short"
+# -v               : I like a verbose output to see what is happening
+# --strict-config  : Don't silently skip issues with the config file
+# --strict-markers : Don't silently skip issues with the tests and their decorators
+# --tb=short       : Show a single trace back, not the entire chain on error
+# -ra              : Show a summary of skipped, failed, errored tests
+# -n auto          : Use all CPUs (formatter puts them on separate lines, but they are a pair)
+addopts = [
+  "-v",
+  "--strict-config",
+  "--strict-markers",
+  "--tb=short",
+  "-ra",
+  "-n",
+  "auto",
+]
 
 [tool.coverage.run]
 source = [
